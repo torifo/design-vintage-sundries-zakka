@@ -18,7 +18,7 @@ hibi-zakka is a fictional shop created for this design study.
 |---|---|
 | **Brand** | hibi-zakka (日々雑貨) |
 | **Persona** | zakka (Sundries / handcraft) |
-| **Live Site (planned)** | `design.vintage-sundries-zakka.riumu.net` |
+| **Live Site** | [design.vintage-sundries-zakka.riumu.net](https://design.vintage-sundries-zakka.riumu.net/) |
 
 ## Design Concept
 
@@ -55,7 +55,7 @@ Restart the agent; it is matched automatically by the skill's `description` (ski
 
 ## Part of
 
-vintage-sundries persona series — 1 of 4. Navigator: [vintage-sundries](../README.md)
+vintage-sundries persona series — 1 of 4. Navigator: [design showroom](https://design-showroom.riumu.net/)
 
 ---
 
@@ -75,7 +75,7 @@ vintage-sundries persona series — 1 of 4. Navigator: [vintage-sundries](../REA
 |---|---|
 | **ブランド** | 日々雑貨（hibi-zakka） |
 | **ペルソナ** | zakka（雑貨総合 ・ 手しごと） |
-| **公開URL（予定）** | `design.vintage-sundries-zakka.riumu.net` |
+| **公開URL** | [design.vintage-sundries-zakka.riumu.net](https://design.vintage-sundries-zakka.riumu.net/) |
 
 ## デザインコンセプト
 
@@ -97,4 +97,4 @@ vintage-sundries persona series — 1 of 4. Navigator: [vintage-sundries](../REA
 ## シリーズ
 
 ヴィンテージ雑貨 ・ ペルソナシリーズ4作のうち1作。
-ナビゲーターページ: [vintage-sundries](../README.md)
+ナビゲーターページ: [デザインショールーム](https://design-showroom.riumu.net/)
