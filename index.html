@@ -5,9 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>日々雑貨 hibi-zakka｜古道具と手しごとの雑貨店</title>
   <meta name="description" content="古布、こけし、ガラス瓶、手紙の道具。日々の暮らしに小さなときめきをくれる古い雑貨を扱っています。" />
+  <meta name="theme-color" content="#f7f1e8" />
+  <link rel="canonical" href="https://design.vintage-sundries-zakka.riumu.net/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="日々雑貨 hibi-zakka｜古道具と手しごとの雑貨店" />
+  <meta property="og:description" content="古布、こけし、ガラス瓶、手紙の道具。日々の暮らしに小さなときめきをくれる古い雑貨を扱っています。" />
+  <meta property="og:url" content="https://design.vintage-sundries-zakka.riumu.net/" />
+  <meta property="og:image" content="https://design.vintage-sundries-zakka.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="「日々の小さなときめきを、古い雑貨で。」の見出しと、こけし・和紙・硝子の写真を重ねた、日々雑貨の表紙" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-6 32 32)'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c4513a'/%3E%3Cpath d='M22 17h20v30H22zM22 32h20' fill='none' stroke='%23f7f1e8' stroke-width='5' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Sawarabi+Mincho&family=BIZ+UDPMincho:wght@400;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=BIZ+UDPMincho:wght@400;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :where(html,body){
@@ -16,31 +28,40 @@
       overflow-wrap:break-word;
       hanging-punctuation:allow-end;
     }
-    :where(h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote,a,span,small,strong,em,button){
-      line-break:strict;
-      word-break:auto-phrase;
-      overflow-wrap:break-word;
-    }
-    :where(h1,h2,h3,h4,[class*=title],[class*=brand],[class*=label],[class*=tag],[class*=kanban],[class*=seal]){text-wrap:balance}
-    :where(p,li,dd,figcaption,blockquote){text-wrap:pretty}
+    :where(h1,h2,h3){text-wrap:balance}
+    :where(p,li,dd,figcaption){text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}   /* 折れるのは句読点と <wbr> の所だけ */
+    .ph{display:inline-block} /* 離さない語のまとまり。見出しはこの間で折れ、段落は最後の行に 1〜3 文字だけ残らない */
     :root{
       --kinari:#f7f1e8;
+      --kami:#fffdf6;
       --asa:#d4c3a5;
-      --asa-koi:#a8946d;
-      --matcha:#697764;
+      --asa-koi:#a8946d;     /* 罫と飾り。文字には --asa-moji */
+      --asa-moji:#766646;
+      --matcha:#697764;      /* 罫と飾り。文字と、文字を載せる地には --matcha-moji */
+      --matcha-moji:#5f6b5a;
       --matcha-koi:#4a5c3a;
-      --shu:#c4513a;
+      --shu:#c4513a;         /* はんこ・テープ・大きな字。小さな字には --shu-moji */
+      --shu-moji:#ac4733;
       --shu-asa:#d9755e;
       --koke:#7a8455;
       --benibara:#d9a89d;
       --sumi:#2a2520;
       --sumi-uss:#5a5048;
       --kraft:#c8b48e;
-      --font-tegaki:'Klee One','Sawarabi Mincho',serif;
-      --font-mei:'BIZ UDPMincho','Sawarabi Mincho',serif;
-      --font-yu:'Yuji Syuku','Sawarabi Mincho',serif;
+      --font-tegaki:'Klee One',serif;
+      --font-mei:'BIZ UDPMincho',serif;
+      --font-yu:'Yuji Syuku',serif;
+      --tape-shu:repeating-linear-gradient(45deg,var(--shu) 0 4px,var(--shu-asa) 4px 8px);
+      --tape-matcha:repeating-linear-gradient(90deg,var(--matcha) 0 5px,var(--koke) 5px 8px);
+      --tape-beni:repeating-linear-gradient(0deg,var(--benibara) 0 4px,#fff 4px 7px);
+      --gut:max(clamp(1.2rem,4vw,3rem),(100% - 1240px)/2); /* 左右の余白。どの節も左端はここ */
+      --ma:3.5rem;           /* 節の間隔（狭い画面） */
+      --kei:2.25rem;         /* 手帖の罫線の間隔＝本文の行の高さ */
+      --bane:cubic-bezier(.3,1.45,.5,1);
+      --ease:cubic-bezier(.16,1,.3,1);
     }
-    html{scroll-behavior:smooth}
+    @media(min-width:780px){:root{--ma:5.5rem}}
+    html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
     body{
       background:var(--kinari);
       color:var(--sumi);
@@ -48,7 +69,6 @@
       font-weight:400;
       line-height:1.9;
       letter-spacing:.04em;
-      overflow-x:hidden;
     }
     /* 紙テクスチャ */
     body::before{
@@ -60,104 +80,178 @@
       z-index:1;
     }
     main,header,footer,section{position:relative;z-index:2}
+    main>section{padding:var(--ma) var(--gut)}
     a{color:inherit;text-decoration:none}
+    :focus-visible{outline:2.5px solid var(--matcha-koi);outline-offset:3px}
+    .shu-ji{color:var(--shu-moji)}
 
-    /* ─── ヘッダー ─── */
+    /* ─── ボタン：標準 16px・小 14px、高さはどちらも 46px ─── */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+      min-height:46px;
+      padding:0 1.1rem;
+      font:600 1rem/1 var(--font-tegaki);
+      letter-spacing:.06em;
+      white-space:nowrap;
+      color:var(--sumi);
+      background:var(--kami);
+      border:1.5px solid var(--sumi-uss);
+      border-radius:2px;
+      box-shadow:2px 2px 0 var(--asa);
+      cursor:pointer;
+      touch-action:manipulation;
+      transition:scale .2s var(--bane),translate .2s var(--bane);
+    }
+    .btn-s{font-size:.875rem;padding:0 .8rem}
+    .btn svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    @media(hover:hover){.btn:hover{translate:-1px -2px}}
+    .btn:active{scale:.97;translate:0 0;transition-duration:.06s}
+
+    /* ─── 押せる文字：蛍光ペンを左から引く ─── */
+    .link{
+      display:inline-flex;align-items:center;
+      min-height:46px;
+      background:linear-gradient(var(--benibara),var(--benibara)) no-repeat 0 calc(50% + .55em)/0 .45em;
+      transition:background-size .3s var(--ease),scale .15s;
+    }
+    @media(hover:hover){.link:hover{background-size:100% .45em}}
+    .link:active{background-size:100% .45em;scale:.97;transition-duration:.06s}
+
+    .skip{position:absolute;z-index:3;top:.8rem;left:var(--gut);translate:0 -6rem}
+    .skip:focus{translate:0 0}
+
+    /* ─── 頭の帯 ─── */
     header{
       display:flex;
       align-items:center;
       justify-content:space-between;
-      padding:1.5rem clamp(1.2rem,4vw,3rem);
       gap:1rem;
+      min-height:4.5rem;
+      padding:.5rem var(--gut);
       border-bottom:1px dashed var(--asa-koi);
     }
+    @media(min-width:780px){header{min-height:7.5rem}}
     .brand{
-      font-family:var(--font-tegaki);
+      display:flex;align-items:center;gap:.6rem;
+      min-height:46px;
       font-weight:600;
       font-size:clamp(1.3rem,2.2vw,1.6rem);
+      line-height:1.35;
       letter-spacing:.05em;
-      color:var(--sumi);
-      display:flex;align-items:center;gap:.6rem;
-      position:relative;
+      transition:scale .2s var(--bane);
     }
+    .brand:active{scale:.97;transition-duration:.06s}
     .brand-mark{
-      display:inline-block;
+      flex:none; /* 幅が足りなくても、丸のまま */
+      display:grid;place-items:center;
       width:2.4rem;height:2.4rem;
       background:var(--shu);
       color:var(--kinari);
       border-radius:50%;
-      display:flex;align-items:center;justify-content:center;
       font-family:var(--font-yu);
       font-size:1rem;
       letter-spacing:0;
       box-shadow:1px 1px 0 var(--sumi);
-      transform:rotate(-6deg);
+      rotate:-6deg;
+      transition:rotate .35s var(--bane);
     }
+    @media(hover:hover){.brand:hover .brand-mark{rotate:8deg}}
     .brand small{
       display:block;
       font-family:var(--font-mei);
-      font-size:.55em;
+      font-size:max(.75rem,.55em);
       letter-spacing:.2em;
-      color:var(--matcha);
+      color:var(--matcha-moji);
       font-weight:400;
-      margin-top:.2em;
+      margin-top:.15em;
     }
-    nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:clamp(.8rem,2vw,1.8rem);font-family:var(--font-tegaki);font-size:.9rem}
-    nav li{white-space:nowrap}
-    nav a{
-      position:relative;padding:.2em .4em;
-      white-space:nowrap;
-      transition:background .3s;
+    @media(max-width:599px){.brand-sub{display:none}}
+
+    #site-menu{list-style:none;overflow:visible}
+    @media(max-width:699px){
+      /* テープで留めた紙が 1 枚下りる */
+      #site-menu{
+        position:absolute;inset:4.75rem var(--gut) auto auto;
+        width:15rem;
+        padding:1.6rem 1.4rem 1rem;
+        color:var(--sumi);
+        background:var(--kami);
+        border:1px solid rgba(168,148,109,.5);
+        box-shadow:4px 4px 0 rgba(122,109,82,.25);
+        transform-origin:50% 0;
+        opacity:0;translate:0 -1rem;rotate:-5deg;
+        transition-property:opacity,translate,rotate,display,overlay;
+        transition-duration:.35s;
+        transition-timing-function:var(--bane);
+        transition-behavior:allow-discrete;
+      }
+      #site-menu:popover-open{opacity:1;translate:0 0;rotate:.6deg}
+      @starting-style{#site-menu:popover-open{opacity:0;translate:0 -1rem;rotate:-5deg}}
+      #site-menu li+li{border-top:1px dashed var(--asa-koi)}
+      #site-menu .link{display:flex;min-height:52px;font-size:1.05rem}
     }
-    nav a::after{
-      content:"";position:absolute;left:0;right:0;bottom:-2px;height:6px;
-      background:var(--benibara);opacity:0;z-index:-1;
-      transition:opacity .3s,transform .3s;
+    @media(min-width:700px){
+      .menu-btn{display:none}
+      #site-menu{position:static;display:flex;gap:clamp(.8rem,2vw,1.8rem);color:inherit;background:none;border:0}
+      #site-menu::before{display:none}
+      #site-menu .link{padding:0 .4em;font-size:.95rem}
     }
-    nav a:hover::after{opacity:.7;transform:translateY(-2px) skew(-4deg)}
+
+    /* マスキングテープ（商品・催し・メニューの紙） */
+    .tape,.event::before,#site-menu::before{
+      content:"";
+      position:absolute;
+      top:-10px;left:calc(50% - 32px);
+      width:64px;height:22px;
+      rotate:-2deg;
+      background:var(--tape-shu);
+      mix-blend-mode:multiply;
+      opacity:.85;
+    }
+    .card:nth-child(3n+2) .tape,.event:nth-child(3n+2)::before{background:var(--tape-matcha)}
+    .card:nth-child(3n) .tape,.event:nth-child(3n)::before{background:var(--tape-beni)}
 
     /* ─── ヒーロー（手紙風） ─── */
     .hero{
-      padding:clamp(3rem,7vw,6rem) clamp(1.2rem,4vw,3rem) clamp(3rem,6vw,5rem);
+      padding-top:clamp(2.5rem,7vw,5.5rem);
+      padding-bottom:0;
       display:grid;
       grid-template-columns:1fr;
-      gap:clamp(2rem,4vw,4rem);
+      gap:clamp(2.5rem,4vw,4rem);
     }
     @media(min-width:880px){.hero{grid-template-columns:1.05fr .95fr;align-items:center}}
-    .hero-text{position:relative;padding:1rem 0}
     .greeting{
       display:inline-block;
       font-family:var(--font-yu);
       font-size:.95rem;
       letter-spacing:.3em;
-      background:var(--matcha);
+      background:var(--matcha-moji);
       color:var(--kinari);
-      padding:.5em 1.4em;
-      transform:rotate(-1.5deg);
+      padding:.5em .8em .5em 1.4em; /* 右は字間と句点の空きのぶん詰める */
+      rotate:-1.5deg;
       box-shadow:2px 2px 0 var(--matcha-koi);
       margin-bottom:1.5rem;
     }
     .hero h1{
-      font-family:var(--font-tegaki);
       font-weight:600;
       font-size:clamp(2.2rem,5vw,3.8rem);
       line-height:1.4;
-      color:var(--sumi);
       letter-spacing:.02em;
     }
     .hero h1 .marker{
       background:linear-gradient(transparent 60%, var(--benibara) 60%, var(--benibara) 92%, transparent 92%);
       padding:0 .15em;
+      margin-left:-.15em; /* 字の左端を次の行とそろえる */
     }
     .hero h1 .stamp-word{
       display:inline-block;
       color:var(--shu);
       border:2px solid var(--shu);
       padding:.05em .3em;
-      transform:rotate(-2deg);
-      font-family:var(--font-yu);
+      rotate:-2deg;
+      font-family:var(--font-yu);font-weight:400;
       font-size:.78em;
-      margin:0 .2em;
+      margin-right:.2em;
     }
     .hero p.lead{
       font-family:var(--font-mei);
@@ -166,67 +260,68 @@
       margin-top:1.5rem;
       max-width:34em;
     }
+    /* 文ごとの改行は、いちばん長い文が 1 行に入る幅のときだけ */
+    .lead br{display:none}
+    @media(min-width:600px) and (max-width:879px),(min-width:1120px){.lead br{display:inline}}
     .hero-tags{
       margin-top:2rem;
       display:flex;flex-wrap:wrap;gap:.6rem;
     }
     .htag{
-      font-family:var(--font-tegaki);
-      font-size:.78rem;
+      font-size:.8rem;
       padding:.3em 1em;
       border:1.5px dashed var(--asa-koi);
       color:var(--matcha-koi);
       background:rgba(255,255,255,.4);
     }
 
-    /* ヒーロー画 — ポラロイド+washi tape */
-    .hero-art{
-      position:relative;
-      min-height:340px;
+    /* 写真の札：重なりが、押すと扇に開く。閉じていても 3 枚の名前は読める */
+    .hero-art{display:grid;justify-items:center;gap:1.2rem}
+    .fuda{
+      container-type:inline-size;
+      width:100%;max-width:32rem;
+      aspect-ratio:1/1.04;
+      display:grid;place-items:center;
+      cursor:pointer;
+      user-select:none;
+      transition:scale .2s var(--bane);
     }
+    .fuda:active{scale:.985;transition-duration:.06s}
     .polaroid{
-      position:absolute;
-      width:62%;
+      --d:calc((2 - var(--n))*30ms); /* 重ねるときは、あとから開いた札が先に戻る */
+      position:relative;
+      grid-area:1/1;
+      width:42cqi;
+      padding:2.6cqi 2.6cqi 0;
       background:#fff;
-      padding:.8rem .8rem 2.4rem;
-      box-shadow:0 6px 18px rgba(0,0,0,.08);
-      transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .3s;
+      box-shadow:0 6px 18px rgba(0,0,0,.1);
+      translate:var(--x) var(--y);rotate:var(--r);scale:var(--s);
+      transition:translate .35s var(--bane) var(--d),rotate .35s var(--bane) var(--d),scale .35s var(--bane) var(--d);
     }
-    /* hover / focus / tap で扇状に展開して全カード可視に */
-    .hero-art:hover .pol-1,
-    .hero-art:focus-within .pol-1,
-    .hero-art.is-spread .pol-1{transform:translate(-32%,-6%) rotate(-10deg);z-index:3}
-    .hero-art:hover .pol-2,
-    .hero-art:focus-within .pol-2,
-    .hero-art.is-spread .pol-2{transform:translate(0,-2%) rotate(2deg);z-index:4}
-    .hero-art:hover .pol-3,
-    .hero-art:focus-within .pol-3,
-    .hero-art.is-spread .pol-3{transform:translate(32%,4%) rotate(6deg);z-index:3}
-    .hero-art:hover .polaroid,
-    .hero-art:focus-within .polaroid,
-    .hero-art.is-spread .polaroid{box-shadow:0 10px 24px rgba(0,0,0,.14)}
-    .polaroid::after{
-      content:attr(data-cap);
-      position:absolute;
-      bottom:.4rem;left:0;right:0;
-      text-align:center;
-      font-family:var(--font-tegaki);
-      font-size:.78rem;
-      color:var(--matcha-koi);
-      letter-spacing:.2em;
-    }
+    .pol-1{--n:0;--x:-18%;--y:-16%;--r:-4.5deg;--s:1.36;z-index:3}
+    .pol-2{--n:1;--x:30%;--y:14%;--r:7deg;--s:1.16;z-index:2}
+    .pol-3{--n:2;--x:-30%;--y:30%;--r:-3deg;--s:1.16;z-index:1}
+    .is-open .polaroid{--d:calc(var(--n)*45ms);--s:1;--y:14%}
+    .is-open .pol-1{--x:0%;--y:-20%;--r:-1.5deg}
+    .is-open .pol-2{--x:71%}
+    .is-open .pol-3{--x:-71%;--r:-7deg}
     .polaroid::before{
       content:"";
       position:absolute;
-      top:-12px;left:50%;
-      transform:translateX(-50%) rotate(-3deg);
-      width:60px;height:18px;
+      top:-2.4cqi;left:14.5cqi;
+      width:13cqi;height:4cqi;
+      rotate:-3deg;
       background:rgba(196,81,58,.55);
       mix-blend-mode:multiply;
     }
-    .pol-1{top:5%;left:5%;transform:rotate(-5deg);z-index:3}
-    .pol-2{top:18%;right:0;transform:rotate(4deg);z-index:2;width:54%}
-    .pol-3{bottom:5%;left:18%;transform:rotate(-2deg);z-index:1;width:50%}
+    .polaroid figcaption{
+      font-size:clamp(.78rem,2.6cqi,.95rem);
+      line-height:2.5;
+      letter-spacing:.06em;
+      text-align:center;
+      white-space:nowrap;
+      color:var(--matcha-koi);
+    }
     .pol-img{
       aspect-ratio:4/5;
       display:flex;align-items:center;justify-content:center;
@@ -235,13 +330,18 @@
     .pol-2 .pol-img{background:linear-gradient(135deg,#697764,#4a5c3a)}
     .pol-3 .pol-img{background:linear-gradient(135deg,#d9a89d,#c4513a)}
     .pol-img svg{width:70%;height:auto}
+    .fuda-btn rect{fill:var(--kami);stroke-width:1.5;transform-origin:14px 26px;transition:rotate .35s var(--bane)}
+    .fuda-btn rect:nth-child(1){rotate:-11deg}
+    .fuda-btn rect:nth-child(2){rotate:11deg}
+    .fuda-btn[aria-expanded=true] rect:nth-child(1){rotate:-27deg}
+    .fuda-btn[aria-expanded=true] rect:nth-child(2){rotate:27deg}
 
     /* ─── 章タイトル ─── */
     .shou{
-      padding:clamp(3rem,5vw,4.5rem) clamp(1.2rem,4vw,3rem) clamp(1.5rem,2.5vw,2rem);
       display:flex;
       flex-direction:column;
-      gap:.5rem;
+      gap:.3rem;
+      margin-bottom:clamp(1.75rem,3vw,2.5rem);
     }
     @media(min-width:600px){.shou{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:2rem}}
     .shou-l{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap}
@@ -253,7 +353,6 @@
       white-space:nowrap;
     }
     .shou h2{
-      font-family:var(--font-tegaki);
       font-weight:600;
       font-size:clamp(1.6rem,3vw,2.2rem);
       line-height:1.4;
@@ -262,37 +361,25 @@
     .shou .en{
       font-family:var(--font-mei);
       font-size:.85rem;
-      letter-spacing:.4em;
-      color:var(--asa-koi);
+      letter-spacing:.3em;
+      color:var(--asa-moji);
     }
 
     /* ─── 商品（メモ書きカード） ─── */
-    .grid{
-      padding:0 clamp(1.2rem,4vw,3rem) clamp(4rem,6vw,5rem);
-      display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));
-      gap:clamp(2rem,3.5vw,2.5rem);
-    }
+    #shop{padding-bottom:0}
+    .grid{display:grid;gap:clamp(2rem,3.5vw,2.5rem)}
+    @media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
     .card{
-      background:#fffdf6;
+      display:flex;flex-direction:column;
+      background:var(--kami);
       padding:1.4rem 1.4rem 1.6rem;
       box-shadow:3px 3px 0 rgba(122,109,82,.2);
       position:relative;
       border:1px solid rgba(168,148,109,.3);
-      transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;
+      transition:translate .3s var(--ease),box-shadow .3s;
     }
-    .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(122,109,82,.25)}
-    .card .tape{
-      position:absolute;
-      top:-10px;left:50%;
-      transform:translateX(-50%) rotate(-2deg);
-      width:64px;height:22px;
-      mix-blend-mode:multiply;
-      opacity:.85;
-    }
-    .card:nth-child(3n+1) .tape{background:repeating-linear-gradient(45deg,var(--shu) 0,var(--shu) 4px,var(--shu-asa) 4px,var(--shu-asa) 8px)}
-    .card:nth-child(3n+2) .tape{background:repeating-linear-gradient(90deg,var(--matcha) 0,var(--matcha) 5px,transparent 5px,transparent 8px);background-color:var(--koke)}
-    .card:nth-child(3n) .tape{background:repeating-linear-gradient(0deg,var(--benibara) 0,var(--benibara) 4px,#fff 4px,#fff 7px)}
+    @media(hover:hover){.card:hover{translate:-2px -2px;box-shadow:6px 6px 0 rgba(122,109,82,.25)}}
     .card-img{
       aspect-ratio:5/4;
       background:var(--kraft);
@@ -314,33 +401,33 @@
     .card-img-5{background:linear-gradient(135deg,#c8b48e,#a8946d)}
     .card-img-6{background:linear-gradient(135deg,#d9a89d,#a86855)}
     .card-cat{
-      display:inline-block;
+      align-self:flex-start;
       font-family:var(--font-yu);
-      font-size:.72rem;
+      font-size:.8rem;
       letter-spacing:.3em;
-      padding:.2em .8em;
-      background:var(--matcha);
+      padding:.15em .5em .15em .8em;
+      background:var(--matcha-moji);
       color:var(--kinari);
       margin-bottom:.6rem;
-      transform:rotate(-1deg);
+      rotate:-1deg;
     }
     .card h3{
-      font-family:var(--font-tegaki);
       font-weight:600;
-      font-size:1.15rem;
+      font-size:1.2rem;
       letter-spacing:.05em;
       line-height:1.5;
       margin-bottom:.3rem;
     }
     .card .yomi{
       font-family:var(--font-mei);
-      font-size:.72rem;
-      letter-spacing:.3em;
-      color:var(--asa-koi);
-      margin-bottom:1rem;
+      font-size:.78rem;
+      line-height:1.6;
+      letter-spacing:.14em;
+      color:var(--asa-moji);
+      margin-bottom:.9rem;
     }
     .card p{
-      font-size:.88rem;
+      font-size:.95rem;
       line-height:1.85;
       color:var(--sumi-uss);
       margin-bottom:1rem;
@@ -349,36 +436,32 @@
       display:flex;
       align-items:center;
       justify-content:space-between;
+      margin-top:auto; /* 隣の札と値段の高さをそろえる */
       padding-top:.8rem;
       border-top:1px dashed var(--asa-koi);
       font-family:var(--font-mei);
       font-weight:700;
-      font-size:1rem;
+      font-size:1.1rem;
       letter-spacing:.05em;
-      color:var(--shu);
+      color:var(--shu-moji);
     }
-    .card .price small{font-family:var(--font-tegaki);font-size:.7rem;color:var(--asa-koi);letter-spacing:.2em;font-weight:400}
+    .card .price small{font-family:var(--font-tegaki);font-size:.8rem;color:var(--asa-moji);letter-spacing:.15em;font-weight:400}
 
     /* ─── お便り（読みもの） ─── */
-    .otayori{
-      padding:clamp(3rem,5vw,4rem) clamp(1.2rem,4vw,3rem);
-      background:linear-gradient(180deg,transparent,rgba(212,195,165,.18));
-    }
+    .otayori{background:linear-gradient(180deg,transparent,rgba(212,195,165,.18))}
     .ota-grid{
       display:grid;
       grid-template-columns:1fr;
-      gap:1.5rem;
+      gap:1.75rem;
     }
-    @media(min-width:780px){.ota-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:980px){.ota-grid{grid-template-columns:repeat(3,1fr)}}
     .ota-card{
-      background:#fffdf6;
-      padding:1.6rem 1.4rem;
+      display:flex;flex-direction:column;align-items:flex-start;
+      background:var(--kami);
+      padding:1.6rem 1.4rem .9rem;
       border:1px solid var(--asa-koi);
       position:relative;
-      transform:rotate(-.3deg);
     }
-    .ota-card:nth-child(2){transform:rotate(.4deg)}
-    .ota-card:nth-child(3){transform:rotate(-.5deg)}
     .ota-card::before{
       content:"";
       position:absolute;
@@ -389,161 +472,175 @@
     }
     .ota-date{
       font-family:var(--font-yu);
-      font-size:.78rem;
-      letter-spacing:.3em;
-      color:var(--matcha);
-      margin-bottom:.5rem;
+      font-size:.85rem;
+      letter-spacing:.2em;
+      color:var(--matcha-moji);
+      margin-bottom:.4rem;
     }
     .ota-card h3{
-      font-family:var(--font-tegaki);
       font-weight:600;
       font-size:1.2rem;
       letter-spacing:.04em;
       line-height:1.5;
-      margin-bottom:.8rem;
+      margin-bottom:.7rem;
     }
-    .ota-card p{font-size:.88rem;line-height:1.95;color:var(--sumi-uss)}
+    .ota-card p{font-size:.95rem;line-height:1.95;color:var(--sumi-uss);margin-bottom:.5rem}
     .ota-card .more{
-      display:inline-block;
-      margin-top:1rem;
-      font-family:var(--font-yu);
-      font-size:.78rem;
-      letter-spacing:.3em;
-      color:var(--shu);
-      border-bottom:1.5px solid var(--shu);
+      margin-top:auto;
+      gap:.6em;
+      font-size:.95rem;
+      font-weight:600;
+      color:var(--shu-moji);
+      text-decoration:underline 1.5px var(--shu);
+      text-underline-offset:.35em;
     }
+    .more::after{
+      content:"";
+      width:1.3em;height:.8em;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16'%3E%3Cpath d='M1 8h23M17 1.5l7 6.5-7 6.5' fill='none' stroke='%23ac4733' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;
+      transition:translate .3s var(--bane);
+    }
+    @media(hover:hover){.more:hover::after{translate:.35em 0}}
 
     /* ─── 催し ─── */
     .moyooshi{
-      padding:clamp(3rem,5vw,4rem) clamp(1.2rem,4vw,3rem);
       display:grid;
       grid-template-columns:1fr;
-      gap:1.2rem;
+      gap:1.75rem 1.5rem;
     }
     @media(min-width:780px){.moyooshi{grid-template-columns:1fr 1fr}}
     .event{
       position:relative;
-      padding:1.6rem 1.4rem 1.6rem 5rem;
+      display:grid;
+      grid-template-columns:3.4rem 1fr;
+      align-items:center;
+      gap:.5rem 1rem;
+      padding:1.7rem 1.4rem 1.4rem;
       background:#fff;
       border:1px solid var(--asa-koi);
-      border-left:6px solid var(--shu);
     }
-    .event:nth-child(even){border-left-color:var(--matcha)}
-    .event:nth-child(3){border-left-color:var(--koke)}
-    .event-date{
-      position:absolute;
-      left:1rem;top:1.6rem;
-      width:3.4rem;
-      text-align:center;
-      font-family:var(--font-yu);
+    .event::before{left:1.1rem;rotate:-3deg}
+    .event p{grid-column:1/-1}
+    @media(min-width:600px){
+      .event{align-items:start;align-content:start}
+      .event-date{grid-row:1/4}
+      .event p{grid-column:2}
     }
+    .event-date{text-align:center;font-family:var(--font-yu)}
     .event-date .m{
       display:block;
-      font-size:.7rem;
-      letter-spacing:.3em;
-      color:var(--matcha);
+      font-size:.8rem;
+      line-height:1.5;
+      letter-spacing:.1em;
+      color:var(--matcha-moji);
     }
     .event-date .d{
       display:block;
       font-size:1.9rem;
       line-height:1;
       color:var(--shu);
-      margin:.2em 0;
+      margin:.15em 0;
     }
     .event-date .w{
       display:block;
       font-family:var(--font-tegaki);
-      font-size:.7rem;
-      letter-spacing:.3em;
-      color:var(--asa-koi);
+      font-size:.78rem;
+      line-height:1.4;
+      letter-spacing:.2em;
+      margin-right:-.2em;
+      color:var(--asa-moji);
     }
     .event h3{
-      font-family:var(--font-tegaki);
       font-weight:600;
-      font-size:1.1rem;
+      font-size:1.15rem;
       letter-spacing:.05em;
-      margin-bottom:.4rem;
       line-height:1.5;
     }
-    .event p{font-size:.85rem;color:var(--sumi-uss);line-height:1.9}
+    .event p{font-size:.95rem;color:var(--sumi-uss);line-height:1.85}
     .event .where{
+      display:flex;flex-wrap:wrap;gap:0 1.2em;
       font-family:var(--font-mei);
-      font-size:.75rem;
-      letter-spacing:.2em;
-      color:var(--matcha);
-      margin-top:.5rem;
+      font-size:.85rem;
+      letter-spacing:.08em;
+      color:var(--matcha-moji);
     }
 
     /* ─── 店主の手帖 ─── */
-    .techo{
-      padding:clamp(4rem,7vw,6rem) clamp(1.2rem,4vw,3rem);
+    .techo{ /* 罫線は本文の行と同じ間隔。始まりを本文の 1 行目に合わせ、字のすぐ下に引く */
       background:
-        repeating-linear-gradient(0deg,
-          transparent 0,transparent 38px,
-          rgba(122,109,82,.22) 38px,rgba(122,109,82,.22) 39px
-        ),
+        linear-gradient(to top,rgba(122,109,82,.22) 1px,transparent 1px) 0 calc(var(--ma) - 5px)/100% var(--kei),
         var(--kinari);
-      position:relative;
     }
-    .techo::before{
+    .techo-wrap{
+      position:relative;
+      max-width:780px;
+      margin:0 auto;
+      padding-left:clamp(1.4rem,4vw,3rem);
+      line-height:var(--kei);
+    }
+    .techo-wrap::before{
       content:"";
       position:absolute;
-      left:clamp(2.5rem,8vw,5rem);top:0;bottom:0;
+      left:0;top:calc(var(--ma)*-1);bottom:calc(var(--ma)*-1);
       width:2px;
       background:var(--shu);
       opacity:.5;
     }
-    .techo-wrap{
-      max-width:780px;
-      margin:0 auto;
-      padding-left:clamp(2rem,4vw,3rem);
-    }
     .techo .label{
+      display:block;width:fit-content;
       font-family:var(--font-yu);
-      display:inline-block;
-      padding:.3em 1em;
-      background:var(--matcha);
+      padding:0 .8em 0 1.1em;
+      background:var(--matcha-moji);
       color:var(--kinari);
-      font-size:.85rem;
+      font-size:.95rem;
       letter-spacing:.3em;
-      margin-bottom:1.2rem;
     }
-    .techo h3{
-      font-family:var(--font-tegaki);
+    .techo h2{
       font-weight:600;
       font-size:clamp(1.6rem,2.5vw,2rem);
       letter-spacing:.05em;
-      line-height:1.5;
-      margin-bottom:1.5rem;
+      margin:var(--kei) 0;
     }
-    .techo p{font-family:var(--font-tegaki);font-size:1rem;line-height:2.1;margin-bottom:1.2rem}
+    .techo p{margin-bottom:var(--kei)}
     .techo p .pen{
       background:linear-gradient(transparent 60%, rgba(217,168,157,.6) 60%, rgba(217,168,157,.6) 90%, transparent 90%);
       padding:0 .1em;
     }
     .techo .sign{
-      text-align:right;
+      display:flex;align-items:center;justify-content:flex-end;gap:.7em;
+      height:var(--kei);
+      margin:0;
       font-family:var(--font-yu);
-      font-size:.95rem;
-      letter-spacing:.3em;
-      color:var(--shu);
-      margin-top:1.5rem;
+      letter-spacing:.2em;
+      color:var(--shu-moji);
     }
-    .techo .sign::before{
-      content:"印 ";color:var(--matcha);
+    .techo .sign::after{
+      content:"印";
+      display:grid;place-items:center;
+      width:2em;height:2em;
+      font-size:.85em;
+      line-height:1;
+      letter-spacing:0;
+      border:1.5px solid var(--shu);
+      border-radius:50%;
+      rotate:-8deg;
     }
 
     /* ─── 店の案内 ─── */
     .annai{
-      padding:clamp(3rem,6vw,5rem) clamp(1.2rem,4vw,3rem);
       display:grid;
       grid-template-columns:1fr;
       gap:2rem;
     }
     @media(min-width:780px){.annai{grid-template-columns:1.1fr .9fr}}
+    .annai h2{
+      font-weight:600;
+      line-height:1.5;
+      letter-spacing:.05em;
+    }
     .annai-l{
       background:#fff;
-      padding:clamp(1.8rem,3vw,2.5rem);
+      padding:clamp(1.6rem,3vw,2.5rem) clamp(1.4rem,3vw,2.5rem);
       border:1.5px solid var(--matcha);
       position:relative;
     }
@@ -555,165 +652,168 @@
       padding:0 .8em;
       font-family:var(--font-yu);
       font-size:1rem;
-      letter-spacing:.4em;
-      color:var(--matcha);
+      color:var(--matcha-moji);
     }
-    .annai-l h3{
-      font-family:var(--font-tegaki);
-      font-weight:600;
-      font-size:clamp(1.4rem,2.5vw,1.8rem);
-      letter-spacing:.05em;
-      margin-bottom:1.5rem;
-    }
+    .annai-l h2{font-size:clamp(1.4rem,2.5vw,1.8rem);margin-bottom:1.2rem}
     .annai-l dl{
       display:grid;
       grid-template-columns:auto 1fr;
-      gap:.8rem 1.4rem;
-      font-size:.92rem;
+      gap:.8rem 1.1rem;
+      font-size:.95rem;
       line-height:1.85;
     }
     .annai-l dt{
       font-family:var(--font-yu);
-      color:var(--shu);
-      letter-spacing:.3em;
+      color:var(--shu-moji);
+      letter-spacing:.2em;
       white-space:nowrap;
-      font-size:.85rem;
+      font-size:.9rem;
     }
-    .annai-l dd{font-family:var(--font-tegaki)}
+    .annai-l dd{display:flex;flex-wrap:wrap;gap:0 1em}
 
     .annai-r{
-      padding:clamp(1.8rem,3vw,2.5rem);
+      padding:clamp(1.6rem,3vw,2.5rem) clamp(1.4rem,3vw,2.5rem);
       background:var(--matcha-koi);
       color:var(--kinari);
     }
-    .annai-r h3{
-      font-family:var(--font-tegaki);
-      font-weight:600;
-      font-size:1.3rem;
-      letter-spacing:.1em;
-      margin-bottom:1rem;
-      color:var(--kinari);
-    }
-    .annai-r p{font-size:.92rem;line-height:1.95;opacity:.92}
+    .annai-r h2{font-size:1.3rem;margin-bottom:.8rem}
+    .annai-r p{font-size:.95rem;line-height:1.95}
     .annai-r .sns{
-      display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem;
+      display:grid;justify-items:start;gap:.6rem;margin-top:1.4rem;
     }
     .annai-r .sns span{
-      display:inline-block;
       font-family:var(--font-yu);
-      font-size:.78rem;
-      letter-spacing:.2em;
-      padding:.4em 1em;
+      font-size:.85rem;
+      letter-spacing:.1em;
+      padding:.35em 1em;
       background:rgba(247,241,232,.15);
       border:1px solid rgba(247,241,232,.3);
     }
 
     /* フッター */
     footer{
-      padding:2.5rem clamp(1.2rem,4vw,3rem) 1.5rem;
+      padding:2.2rem var(--gut) 1.5rem;
       border-top:1px dashed var(--asa-koi);
       display:grid;
       grid-template-columns:1fr;
-      gap:2rem;
+      gap:1rem;
     }
-    @media(min-width:780px){footer{grid-template-columns:1fr auto;align-items:center}}
+    footer .brand{justify-self:start}
+    footer ul{list-style:none;display:flex;gap:0 1.8rem;flex-wrap:wrap;font-size:.95rem}
+    .tasha{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.4rem;font-size:.95rem}
+    .tasha>span{color:var(--asa-moji)}
+    @media(max-width:599px){.tasha>span{flex-basis:100%}}
+    @media(min-width:780px){
+      footer{grid-template-columns:1fr auto;align-items:center;gap:.4rem 2rem}
+      footer .brand{grid-row:1/3}
+      footer ul,.tasha{justify-content:flex-end}
+    }
     footer .copyr{
       grid-column:1/-1;
+      display:flex;flex-wrap:wrap;gap:0 1.5em;
       font-family:var(--font-mei);
-      font-size:.7rem;
-      letter-spacing:.3em;
-      color:var(--asa-koi);
+      font-size:.78rem;
+      letter-spacing:.1em;
+      color:var(--asa-moji);
+      margin-top:.6rem;
       padding-top:1.2rem;
       border-top:1px dashed var(--asa-koi);
     }
-    footer ul{list-style:none;display:flex;gap:1.5rem 2rem;flex-wrap:wrap;font-family:var(--font-tegaki);font-size:.85rem}
 
-    /* アニメーション */
-    @keyframes float-in{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-    .fl{animation:float-in 1s cubic-bezier(.2,.7,.2,1) both}
-    .a1{animation-delay:.1s}.a2{animation-delay:.2s}.a3{animation-delay:.3s}.a4{animation-delay:.4s}.a5{animation-delay:.5s}
+    /* 入りの動き。終わったあとに傾きや押した動きを上書きしないよう、始まりだけ決める */
+    @keyframes float-in{from{opacity:0;translate:0 15px}}
+    .fl{animation:float-in 1s cubic-bezier(.2,.7,.2,1) backwards}
+    .a1{animation-delay:.1s}.a2{animation-delay:.2s}.a3{animation-delay:.3s}
 
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0!important;transition:none!important}}
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+    }
   </style>
 </head>
 <body>
 
+<a class="btn skip" href="#main">本文へ</a>
+
 <header>
-  <a class="brand" href="../">
-    <span class="brand-mark">日</span>
-    <span>日々雑貨<small>hibi-zakka — vintage sundries</small></span>
+  <a class="brand" href="./">
+    <span class="brand-mark" aria-hidden="true">日</span>
+    <span>日々雑貨<small>hibi-zakka<span class="brand-sub"> — vintage sundries</span></small></span>
   </a>
-  <nav>
-    <ul>
-      <li><a href="#shop">お店の品</a></li>
-      <li><a href="#otayori">お便り</a></li>
-      <li><a href="#moyooshi">催し</a></li>
-      <li><a href="#techo">手帖</a></li>
+  <nav class="site-nav" aria-label="ページ内">
+    <button class="btn btn-s menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1.5 3.5h17M1.5 10.5h17"/></svg><span>メニュー</span>
+    </button>
+    <ul id="site-menu" popover="auto">
+      <li><a class="link" href="#shop">お店の品</a></li>
+      <li><a class="link" href="#otayori">お便り</a></li>
+      <li><a class="link" href="#moyooshi">催し</a></li>
+      <li><a class="link" href="#techo">手帖</a></li>
     </ul>
   </nav>
 </header>
 
-<main>
+<main id="main">
 
   <section class="hero">
-    <div class="hero-text">
+    <div>
       <span class="greeting fl">いらっしゃいませ。</span>
-      <h1 class="fl a1">
-        <span class="marker">日々の小さな</span><span class="stamp-word">ときめき</span>を、<br>
-        古い雑貨で。
-      </h1>
-      <p class="lead fl a2">
-        おばあちゃんの嫁入り道具だった<span style="color:var(--shu)">桐の文箱</span>。<br>
-        昭和のガラス瓶、紅花染の端布、こけし、藍の手紙箱。<br>
-        日々の暮らしを、ほんの少しだけ楽しくしてくれる古いものを、<br>
-        ひとつずつ、ていねいに見立ててお届けしています。
-      </p>
+      <h1 class="fl a1"><span class="ph marker">日々の小さな</span><span class="ph"><span class="stamp-word">ときめき</span>を、</span><br><span class="ph">古い雑貨で。</span></h1>
+      <p class="lead fl a2">おばあちゃんの嫁入り道具だった<span class="shu-ji">桐の文箱</span>。<br>昭和のガラス瓶、紅花染の端布、こけし、藍の手紙箱。<br>日々の暮らしを、ほんの少しだけ楽しくしてくれる古いものを、<br>ひとつずつ、ていねいに見立てて<span class="ph">お届けしています。</span></p>
       <div class="hero-tags fl a3">
         <span class="htag">古道具</span>
-        <span class="htag">古布 ・ 端切れ</span>
+        <span class="htag">古布・端切れ</span>
         <span class="htag">手紙の道具</span>
         <span class="htag">こけし</span>
-        <span class="htag">硝子 ・ ホーロー</span>
+        <span class="htag">硝子・ホーロー</span>
         <span class="htag">紙もの</span>
       </div>
     </div>
-    <div class="hero-art fl a2" tabindex="0" role="button" aria-label="こけし・和紙・硝子の写真。タップで広げて見る">
-      <div class="polaroid pol-1" data-cap="kokeshi · 鳴子">
-        <div class="pol-img">
-          <svg viewBox="0 0 100 140" aria-hidden="true">
-            <circle cx="50" cy="35" r="22" fill="#fbe9d0"/>
-            <rect x="35" y="55" width="30" height="75" rx="2" fill="#f4d8b0"/>
-            <rect x="35" y="55" width="30" height="75" rx="2" fill="none" stroke="#7a5530" stroke-width="1.2"/>
-            <ellipse cx="42" cy="34" rx="2" ry="3.5" fill="#1a1212"/>
-            <ellipse cx="58" cy="34" rx="2" ry="3.5" fill="#1a1212"/>
-            <path d="M44 45 Q50 48 56 45" stroke="#c4513a" stroke-width="1.5" fill="none"/>
-            <circle cx="50" cy="20" r="5" fill="#c4513a"/>
-            <path d="M40 75 Q50 80 60 75 M40 95 Q50 100 60 95" stroke="#c4513a" stroke-width="2" fill="none"/>
-          </svg>
-        </div>
+    <div class="hero-art fl a2">
+      <div class="fuda" id="fuda">
+        <figure class="polaroid pol-1">
+          <div class="pol-img">
+            <svg viewBox="0 0 100 140" aria-hidden="true">
+              <circle cx="50" cy="35" r="22" fill="#fbe9d0"/>
+              <rect x="35" y="55" width="30" height="75" rx="2" fill="#f4d8b0"/>
+              <rect x="35" y="55" width="30" height="75" rx="2" fill="none" stroke="#7a5530" stroke-width="1.2"/>
+              <ellipse cx="42" cy="34" rx="2" ry="3.5" fill="#1a1212"/>
+              <ellipse cx="58" cy="34" rx="2" ry="3.5" fill="#1a1212"/>
+              <path d="M44 45 Q50 48 56 45" stroke="#c4513a" stroke-width="1.5" fill="none"/>
+              <circle cx="50" cy="20" r="5" fill="#c4513a"/>
+              <path d="M40 75 Q50 80 60 75 M40 95 Q50 100 60 95" stroke="#c4513a" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <figcaption>kokeshi・鳴子</figcaption>
+        </figure>
+        <figure class="polaroid pol-2">
+          <div class="pol-img">
+            <svg viewBox="0 0 100 80" aria-hidden="true">
+              <rect x="10" y="10" width="80" height="60" fill="#fbf3df" opacity=".9"/>
+              <line x1="10" y1="25" x2="90" y2="25" stroke="#697764" stroke-width=".5"/>
+              <line x1="10" y1="40" x2="70" y2="40" stroke="#697764" stroke-width=".5"/>
+              <line x1="10" y1="55" x2="80" y2="55" stroke="#697764" stroke-width=".5"/>
+              <circle cx="78" cy="18" r="5" fill="#c4513a" opacity=".8"/>
+              <rect x="74" y="14" width="8" height="8" fill="none" stroke="#c4513a" stroke-width=".5"/>
+            </svg>
+          </div>
+          <figcaption>washi・阿波</figcaption>
+        </figure>
+        <figure class="polaroid pol-3">
+          <div class="pol-img">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <ellipse cx="50" cy="92" rx="22" ry="4" fill="rgba(0,0,0,.2)"/>
+              <path d="M32 25 Q32 22 35 22 L65 22 Q68 22 68 25 L66 90 Q60 95 50 95 Q40 95 34 90 Z" fill="#d9a89d" opacity=".7"/>
+              <path d="M32 25 L68 25" stroke="#fbf3df" stroke-width="1.5"/>
+              <path d="M35 25 L37 90 M65 25 L63 90 M45 25 L46 92 M55 25 L54 92" stroke="#fbf3df" stroke-width=".5" opacity=".6"/>
+            </svg>
+          </div>
+          <figcaption>glass・大正</figcaption>
+        </figure>
       </div>
-      <div class="polaroid pol-2" data-cap="washi · 阿波">
-        <div class="pol-img">
-          <svg viewBox="0 0 100 80" aria-hidden="true">
-            <rect x="10" y="10" width="80" height="60" fill="#fbf3df" opacity=".9"/>
-            <line x1="10" y1="25" x2="90" y2="25" stroke="#697764" stroke-width=".5"/>
-            <line x1="10" y1="40" x2="70" y2="40" stroke="#697764" stroke-width=".5"/>
-            <line x1="10" y1="55" x2="80" y2="55" stroke="#697764" stroke-width=".5"/>
-            <circle cx="78" cy="18" r="5" fill="#c4513a" opacity=".8"/>
-            <rect x="74" y="14" width="8" height="8" fill="none" stroke="#c4513a" stroke-width=".5"/>
-          </svg>
-        </div>
-      </div>
-      <div class="polaroid pol-3" data-cap="glass · 大正">
-        <div class="pol-img">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <ellipse cx="50" cy="92" rx="22" ry="4" fill="rgba(0,0,0,.2)"/>
-            <path d="M32 25 Q32 22 35 22 L65 22 Q68 22 68 25 L66 90 Q60 95 50 95 Q40 95 34 90 Z" fill="#d9a89d" opacity=".7"/>
-            <path d="M32 25 L68 25" stroke="#fbf3df" stroke-width="1.5"/>
-            <path d="M35 25 L37 90 M65 25 L63 90 M45 25 L46 92 M55 25 L54 92" stroke="#fbf3df" stroke-width=".5" opacity=".6"/>
-          </svg>
-        </div>
-      </div>
+      <button class="btn fuda-btn" type="button" aria-expanded="false" aria-controls="fuda">
+        <svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><rect x="9.5" y="6" width="9" height="13" rx="1"/><rect x="9.5" y="6" width="9" height="13" rx="1"/><rect x="9.5" y="6" width="9" height="13" rx="1"/></svg><span>写真をひろげる</span>
+      </button>
     </div>
   </section>
 
@@ -730,104 +830,138 @@
         <span class="tape"></span>
         <div class="card-img card-img-1">
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <rect x="20" y="30" width="60" height="50" rx="2" fill="#7a6850" stroke="#3a2515" stroke-width="2"/>
-            <rect x="20" y="30" width="60" height="8" fill="#5a4730"/>
-            <circle cx="40" cy="55" r="3" fill="#1a1212"/>
-            <circle cx="60" cy="55" r="3" fill="#1a1212"/>
-            <line x1="50" y1="38" x2="50" y2="80" stroke="#3a2515" stroke-width="1"/>
+            <path d="M14 45 L27 29 H73 L86 45 Z" fill="#a89270" stroke="#3a2515" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="18" y="55" width="64" height="17" fill="#7a6850" stroke="#3a2515" stroke-width="2"/>
+            <rect x="14" y="45" width="72" height="12" rx="1" fill="#5a4730" stroke="#3a2515" stroke-width="2"/>
+            <path d="M14 50 Q30 33 50 38 Q70 33 86 50" fill="none" stroke="#c4513a" stroke-width="2.2"/>
+            <path d="M50 38 Q38 27 36 35 Q36 42 50 38 Q62 27 64 35 Q64 42 50 38 L44 62 M50 38 L57 65" fill="none" stroke="#c4513a" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="50" cy="38" r="3" fill="#c4513a"/>
           </svg>
         </div>
         <span class="card-cat">紙箱</span>
-        <h3>桐の文箱 ・ 大正期</h3>
-        <p class="yomi">KIRI BUNBAKO · TAISHO ERA</p>
-        <p>嫁入り道具のひとつとして、手紙や和歌をしまった箱。落ち着いた色合いで、机の上でも違和感なく。蓋の裏に持ち主の名と思われる墨書きあり。</p>
+        <h3><span class="ph">桐の文箱・</span><span class="ph">大正期</span></h3>
+        <p class="yomi">KIRI BUNBAKO · <span class="ph">TAISHO ERA</span></p>
+        <p>嫁入り<wbr>道具のひとつとして、手紙や<wbr>和歌をしまった<wbr>箱。落ち<wbr>着いた<wbr>色合いで、机の<wbr>上でも<wbr>違和感なく。蓋の<wbr>裏に<wbr>持ち主の<wbr>名と<wbr>思われる<span class="ph">墨書きあり。</span></p>
         <div class="price">¥6,800<small>送料込</small></div>
       </article>
       <article class="card fl a1">
         <span class="tape"></span>
         <div class="card-img card-img-2">
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <ellipse cx="50" cy="90" rx="28" ry="5" fill="rgba(0,0,0,.2)"/>
-            <path d="M30 35 Q30 25 50 22 Q70 25 70 35 L66 88 Q50 92 34 88 Z" fill="#c4513a"/>
-            <path d="M30 35 Q30 25 50 22 Q70 25 70 35" fill="none" stroke="#7a2515" stroke-width="1.5"/>
-            <path d="M40 50 L40 60 M55 50 L55 60" stroke="#fbf3df" stroke-width="2"/>
-            <text x="50" y="78" text-anchor="middle" fill="#fbf3df" font-family="serif" font-size="10">紅</text>
+            <ellipse cx="50" cy="87" rx="42" ry="5" fill="rgba(0,0,0,.2)"/>
+            <path d="M17.8 41 V47 Q17.8 51 11.0 55 V84 Q11.0 86 13.0 86 H31.0 Q33.0 86 33.0 84 V55 Q26.2 51 26.2 47 V41 Z" fill="#b8402c" stroke="#7a2515" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="18.5" y="32" width="7" height="7" rx="1" fill="#d4c3a5" stroke="#7a2515" stroke-width="1.2"/>
+            <rect x="16" y="38" width="12" height="4" rx="1" fill="#b8402c" stroke="#7a2515" stroke-width="1.5"/>
+            <path d="M15.0 60 V80" stroke="#fbf3df" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+            <path d="M27 62 h4 M27 68 h4 M27 74 h4" stroke="#fbf3df" stroke-width="1" opacity=".8"/>
+            <path d="M73.8 47 V53 Q73.8 57 67.0 61 V84 Q67.0 86 69.0 86 H87.0 Q89.0 86 89.0 84 V61 Q82.2 57 82.2 53 V47 Z" fill="#b8402c" stroke="#7a2515" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="74.5" y="38" width="7" height="7" rx="1" fill="#d4c3a5" stroke="#7a2515" stroke-width="1.2"/>
+            <rect x="72" y="44" width="12" height="4" rx="1" fill="#b8402c" stroke="#7a2515" stroke-width="1.5"/>
+            <path d="M71.0 66 V80" stroke="#fbf3df" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+            <path d="M83 67 h4 M83 73 h4 M83 79 h4" stroke="#fbf3df" stroke-width="1" opacity=".8"/>
+            <path d="M45.8 25 V31 Q45.8 35 37.0 39 V84 Q37.0 86 39.0 86 H61.0 Q63.0 86 63.0 84 V39 Q54.2 35 54.2 31 V25 Z" fill="#b8402c" stroke="#7a2515" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="46.5" y="16" width="7" height="7" rx="1" fill="#d4c3a5" stroke="#7a2515" stroke-width="1.2"/>
+            <rect x="44" y="22" width="12" height="4" rx="1" fill="#b8402c" stroke="#7a2515" stroke-width="1.5"/>
+            <path d="M41.0 44 V80" stroke="#fbf3df" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+            <text x="51.5" y="67" text-anchor="middle" fill="#fbf3df" font-family="serif" font-size="12">紅</text>
           </svg>
         </div>
         <span class="card-cat">硝子</span>
-        <h3>紅色の薬瓶 ・ 三本組</h3>
-        <p class="yomi">BENI-GLASS BOTTLE · SET OF 3</p>
-        <p>薬局の古い薬瓶。気泡が入っていて、光に透かすと深い紅。一輪挿し、お香、ピアスを入れる、なんでも。</p>
+        <h3><span class="ph">紅色の薬瓶・</span><span class="ph">三本組</span></h3>
+        <p class="yomi">BENI-GLASS BOTTLE · <span class="ph">SET OF 3</span></p>
+        <p>薬局の<wbr>古い<wbr>薬瓶。気泡が<wbr>入っていて、光に<wbr>透かすと<wbr>深い<wbr>紅。一輪挿し、お香、ピアスを<wbr>入れる、<span class="ph">なんでも。</span></p>
         <div class="price">¥4,500<small>三本組</small></div>
       </article>
-      <article class="card fl a2">
+      <article class="card fl a2" id="kasuri">
         <span class="tape"></span>
         <div class="card-img card-img-3">
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <rect x="15" y="20" width="70" height="60" fill="#4a5c3a"/>
-            <g stroke="#f7f1e8" stroke-width=".8" fill="none">
-              <path d="M25 30 L35 40 L25 50 M40 30 L50 40 L40 50 M55 30 L65 40 L55 50"/>
-              <path d="M25 55 L35 65 L25 75 M40 55 L50 65 L40 75 M55 55 L65 65 L55 75"/>
-            </g>
-            <rect x="15" y="20" width="70" height="60" fill="none" stroke="#1a1212" stroke-width="2"/>
+            <path d="M15 20 H85 V64 L69 80 H15 Z" fill="#364a61"/>
+            <path d="M24 25.5 v11 M28 25.5 v11 M20.5 29 h11 M20.5 33 h11 M40 25.5 v11 M44 25.5 v11 M36.5 29 h11 M36.5 33 h11 M56 25.5 v11 M60 25.5 v11 M52.5 29 h11 M52.5 33 h11 M72 25.5 v11 M76 25.5 v11 M68.5 29 h11 M68.5 33 h11 M24 44.5 v11 M28 44.5 v11 M20.5 48 h11 M20.5 52 h11 M40 44.5 v11 M44 44.5 v11 M36.5 48 h11 M36.5 52 h11 M56 44.5 v11 M60 44.5 v11 M52.5 48 h11 M52.5 52 h11 M72 44.5 v11 M76 44.5 v11 M68.5 48 h11 M68.5 52 h11 M24 63.5 v11 M28 63.5 v11 M20.5 67 h11 M20.5 71 h11 M40 63.5 v11 M44 63.5 v11 M36.5 67 h11 M36.5 71 h11 M56 63.5 v11 M60 63.5 v11 M52.5 67 h11 M52.5 71 h11" stroke="#f7f1e8" stroke-width="1.5"/>
+            <path d="M85 64 H69 V80 Z" fill="#8c9bab"/>
+            <path d="M15 20 H85 V64 L69 80 H15 Z M85 64 H69 V80" fill="none" stroke="#1a1212" stroke-width="2" stroke-linejoin="round"/>
           </svg>
         </div>
         <span class="card-cat">古布</span>
-        <h3>木綿絣 ・ 端切れ三尺</h3>
-        <p class="yomi">KIBIRA · KASURI · 90CM</p>
-        <p>愛媛の木綿絣。井桁文様。柔らかくなった布で、座布団や巾着にちょうどいい大きさ。藍が美しい一枚。</p>
+        <h3><span class="ph">木綿絣・</span><span class="ph">端切れ三尺</span></h3>
+        <p class="yomi">MOMEN KASURI · 90CM</p>
+        <p>愛媛の<wbr>木綿絣。井桁文様。柔らかくなった<wbr>布で、座布団や<wbr>巾着にちょうどいい<wbr>大きさ。<span class="ph">藍が<wbr>美しい<wbr>一枚。</span></p>
         <div class="price">¥3,200<small>三尺</small></div>
       </article>
-      <article class="card fl a3">
+      <article class="card fl a3" id="stamp">
         <span class="tape"></span>
         <div class="card-img card-img-4">
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <rect x="20" y="40" width="60" height="40" rx="3" fill="#a89270" stroke="#3a2515" stroke-width="2"/>
-            <circle cx="40" cy="35" r="6" fill="#7a6850"/>
-            <circle cx="60" cy="35" r="6" fill="#7a6850"/>
-            <rect x="20" y="55" width="60" height="2" fill="#3a2515"/>
-            <text x="50" y="73" text-anchor="middle" font-size="9" fill="#3a2515" font-family="serif">文字</text>
+            <ellipse cx="50" cy="73" rx="46" ry="4" fill="rgba(0,0,0,.2)"/>
+            <circle cx="12" cy="33" r="5.5" fill="#7a6850" stroke="#3a2515" stroke-width="1.5"/>
+            <path d="M9.5 38 L7.5 47 H16.5 L14.5 38 Z" fill="#a89270" stroke="#3a2515" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="4.5" y="47" width="15" height="21" rx="1" fill="#d4c3a5" stroke="#3a2515" stroke-width="1.5"/>
+            <rect x="4.5" y="68" width="15" height="4" fill="#c4513a" stroke="#3a2515" stroke-width="1.5"/>
+            <text x="12" y="56" text-anchor="middle" font-size="8" fill="#3a2515" font-family="serif">至</text><text x="12" y="65" text-anchor="middle" font-size="8" fill="#3a2515" font-family="serif">急</text>
+            <circle cx="31" cy="33" r="5.5" fill="#7a6850" stroke="#3a2515" stroke-width="1.5"/>
+            <path d="M28.5 38 L26.5 47 H35.5 L33.5 38 Z" fill="#a89270" stroke="#3a2515" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="23.5" y="47" width="15" height="21" rx="1" fill="#d4c3a5" stroke="#3a2515" stroke-width="1.5"/>
+            <rect x="23.5" y="68" width="15" height="4" fill="#c4513a" stroke="#3a2515" stroke-width="1.5"/>
+            <text x="31" y="62" text-anchor="middle" font-size="11" fill="#3a2515" font-family="serif">秘</text>
+            <circle cx="50" cy="33" r="5.5" fill="#7a6850" stroke="#3a2515" stroke-width="1.5"/>
+            <path d="M47.5 38 L45.5 47 H54.5 L52.5 38 Z" fill="#a89270" stroke="#3a2515" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="42.5" y="47" width="15" height="21" rx="1" fill="#d4c3a5" stroke="#3a2515" stroke-width="1.5"/>
+            <rect x="42.5" y="68" width="15" height="4" fill="#c4513a" stroke="#3a2515" stroke-width="1.5"/>
+            <text x="50" y="56" text-anchor="middle" font-size="8" fill="#3a2515" font-family="serif">経</text><text x="50" y="65" text-anchor="middle" font-size="8" fill="#3a2515" font-family="serif">理</text>
+            <circle cx="69" cy="33" r="5.5" fill="#7a6850" stroke="#3a2515" stroke-width="1.5"/>
+            <path d="M66.5 38 L64.5 47 H73.5 L71.5 38 Z" fill="#a89270" stroke="#3a2515" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="61.5" y="47" width="15" height="21" rx="1" fill="#d4c3a5" stroke="#3a2515" stroke-width="1.5"/>
+            <rect x="61.5" y="68" width="15" height="4" fill="#c4513a" stroke="#3a2515" stroke-width="1.5"/>
+            <text x="69" y="62" text-anchor="middle" font-size="11" fill="#3a2515" font-family="serif">済</text>
+            <circle cx="88" cy="33" r="5.5" fill="#7a6850" stroke="#3a2515" stroke-width="1.5"/>
+            <path d="M85.5 38 L83.5 47 H92.5 L90.5 38 Z" fill="#a89270" stroke="#3a2515" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="80.5" y="47" width="15" height="21" rx="1" fill="#d4c3a5" stroke="#3a2515" stroke-width="1.5"/>
+            <rect x="80.5" y="68" width="15" height="4" fill="#c4513a" stroke="#3a2515" stroke-width="1.5"/>
+            <text x="88" y="62" text-anchor="middle" font-size="11" fill="#3a2515" font-family="serif">控</text>
           </svg>
         </div>
         <span class="card-cat">紙もの</span>
-        <h3>謄写版のスタンプ 五個</h3>
+        <h3><span class="ph">謄写版の</span><span class="ph">スタンプ・五個</span></h3>
         <p class="yomi">TOSHA-BAN STAMP · 5pcs</p>
-        <p>昭和初期の事務所で使われた木製スタンプ。「至急」「秘」「経理」など。並べて飾るのも、実用でも。</p>
+        <p>昭和初期の<wbr>事務所で<wbr>使われた<wbr>木製スタンプ。「至急」「秘」「経理」<wbr>など。並べて<wbr>飾るのも、<span class="ph">実用でも。</span></p>
         <div class="price">¥5,800<small>五個組</small></div>
       </article>
       <article class="card fl">
         <span class="tape"></span>
         <div class="card-img card-img-5">
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <rect x="25" y="20" width="50" height="60" fill="#fbf3df" stroke="#7a5530" stroke-width="2"/>
-            <line x1="32" y1="32" x2="68" y2="32" stroke="#7a5530" stroke-width=".8"/>
-            <line x1="32" y1="42" x2="68" y2="42" stroke="#7a5530" stroke-width=".8"/>
-            <line x1="32" y1="52" x2="60" y2="52" stroke="#7a5530" stroke-width=".8"/>
-            <line x1="32" y1="62" x2="64" y2="62" stroke="#7a5530" stroke-width=".8"/>
-            <circle cx="70" cy="70" r="6" fill="#c4513a"/>
+            <path d="M22 23 H71 V84 H22 Z" fill="#d4c3a5" stroke="#7a5530" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24.5 81.5 H70" stroke="#7a5530" stroke-width=".8"/>
+            <rect x="26" y="18" width="50" height="61" fill="#fbf3df" stroke="#7a5530" stroke-width="2"/>
+            <path d="M68 18 V79 M68 27 H76 M68 41 H76 M68 56 H76 M68 70 H76" stroke="#7a5530" stroke-width="1.2"/>
+            <rect x="33.5" y="25" width="11" height="39" fill="#fff" stroke="#7a5530" stroke-width=".8"/>
+            <text x="39" y="33.0" text-anchor="middle" font-size="6.6" fill="#3a2515" font-family="serif">手</text><text x="39" y="40.2" text-anchor="middle" font-size="6.6" fill="#3a2515" font-family="serif">紙</text><text x="39" y="47.4" text-anchor="middle" font-size="6.6" fill="#3a2515" font-family="serif">文</text><text x="39" y="54.6" text-anchor="middle" font-size="6.6" fill="#3a2515" font-family="serif">例</text><text x="39" y="61.8" text-anchor="middle" font-size="6.6" fill="#3a2515" font-family="serif">集</text>
+            <circle cx="57" cy="66" r="6" fill="#c4513a"/>
           </svg>
         </div>
         <span class="card-cat">紙もの</span>
-        <h3>大正期 手紙文例集</h3>
+        <h3><span class="ph">大正期の</span><span class="ph">手紙文例集</span></h3>
         <p class="yomi">TEGAMI BUNREI · 1922</p>
-        <p>大正十一年 改訂版。手紙の書き方が丁寧に解説された一冊。挿絵がとても素敵で、装丁も愛らしい。お引っ越しのご挨拶状の参考に。</p>
+        <p>大正十一年の<wbr>改訂版。手紙の<wbr>書き方が<wbr>丁寧に<wbr>解説された<wbr>一冊。挿絵がとても<wbr>素敵で、装丁も<wbr>愛らしい。お引っ越しの<span class="ph">ご挨拶状の<wbr>参考に。</span></p>
         <div class="price">¥2,800<small>一冊</small></div>
       </article>
       <article class="card fl a1">
         <span class="tape"></span>
         <div class="card-img card-img-6">
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <ellipse cx="50" cy="88" rx="20" ry="3" fill="rgba(0,0,0,.2)"/>
-            <path d="M40 40 Q40 30 50 28 Q60 30 60 40 L58 88 Q50 92 42 88 Z" fill="#fbf3df" stroke="#3a2515" stroke-width="1.5"/>
-            <path d="M40 40 Q50 45 60 40" stroke="#c4513a" stroke-width="2" fill="none"/>
-            <circle cx="50" cy="55" r="4" fill="#697764"/>
-            <text x="50" y="78" text-anchor="middle" font-size="6" fill="#3a2515">花瓶</text>
+            <ellipse cx="50" cy="89" rx="20" ry="3" fill="rgba(0,0,0,.2)"/>
+            <path d="M50 48 Q49 30 60 16 M52 34 Q44 28 38 29 M54.5 26 Q62 25 68 29" fill="none" stroke="#4a5c3a" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M38 29 Q31 24 27 28 Q31 33 38 29 Z M44 29 Q41 20 34 19 Q36 27 44 29 Z M68 29 Q75 25 79 29 Q75 34 68 29 Z M62 25 Q68 18 75 19 Q71 26 62 25 Z" fill="#4a5c3a"/>
+            <g fill="#c4513a" stroke="#7a2515" stroke-width=".8"><circle cx="60" cy="16" r="3"/><circle cx="55" cy="12" r="3"/><circle cx="64" cy="10.5" r="3"/><circle cx="54.5" cy="19" r="3"/></g>
+            <path d="M45.5 46 V56 Q45.5 61 39 64 Q32 68 32 75 Q32 85 42 88 H58 Q68 85 68 75 Q68 68 61 64 Q54.5 61 54.5 56 V46 Z" fill="#fffdf6" stroke="#3a2515" stroke-width="1.5" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="46" rx="6" ry="2" fill="#fffdf6" stroke="#3a2515" stroke-width="1.5"/>
+            <path d="M62 70 Q65 78 58 84" fill="none" stroke="#d4c3a5" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </div>
         <span class="card-cat">陶器</span>
-        <h3>白磁の小さい一輪挿し</h3>
-        <p class="yomi">HAKUJI HITORI-ZASHI</p>
-        <p>朝、台所の窓辺にひとつ。冬は南天、春は猫柳、秋はりんどう。野の草を入れる、ちょうどの大きさ。</p>
+        <h3><span class="ph">白磁の小さい</span><span class="ph">一輪挿し</span></h3>
+        <p class="yomi">HAKUJI ICHIRIN-ZASHI</p>
+        <p>朝、台所の<wbr>窓辺にひとつ。冬は<wbr>南天、春は<wbr>猫柳、秋はりんどう。野の<wbr>草を<wbr>入れる、<span class="ph">ちょうどの<wbr>大きさ。</span></p>
         <div class="price">¥2,200<small>一個</small></div>
       </article>
     </div>
@@ -841,24 +975,24 @@
       </div>
       <span class="en">LETTERS FROM THE SHOP</span>
     </div>
-    <div class="ota-grid" style="padding:0 clamp(1.2rem,4vw,3rem)">
+    <div class="ota-grid">
       <article class="ota-card fl">
-        <div class="ota-date">令和六年 ・ 八月十日</div>
-        <h3>古い手紙の道具のこと、もうすこし</h3>
-        <p>謄写版のスタンプを並べていると、お客さまから「うちの祖父も会計士だったので、これを使っていました」と声をかけていただきました。古道具は、誰かの記憶を呼び覚ます道具でもあります。</p>
-        <a href="#" class="more">つづきを読む →</a>
+        <div class="ota-date">令和六年・八月十日</div>
+        <h3><span class="ph">古い手紙の</span><span class="ph">道具のこと、</span><span class="ph">もうすこし</span></h3>
+        <p>謄写版の<wbr>スタンプを<wbr>並べていると、お客さまから<wbr>「うちの<wbr>祖父も<wbr>会計士だったので、これを<wbr>使っていました」と<wbr>声をかけていただきました。古道具は、誰かの<wbr>記憶を<wbr>呼び覚ます<span class="ph">道具でもあります。</span></p>
+        <a class="link more" href="#stamp">謄写版のスタンプを見る</a>
       </article>
       <article class="ota-card fl a1">
-        <div class="ota-date">令和六年 ・ 七月廿八日</div>
-        <h3>こけしの里、鳴子と弥治郎を訪ねて</h3>
-        <p>夏のはじめに東北を旅して、こけしの里をふたつ訪ねました。鳴子と弥治郎の違い、伝統と新しい工人の世代交代について、見たままを書き留めています。</p>
-        <a href="#" class="more">つづきを読む →</a>
+        <div class="ota-date">令和六年・七月廿八日</div>
+        <h3><span class="ph">こけしの里、</span><span class="ph">鳴子と弥治郎を訪ねて</span></h3>
+        <p>夏のはじめに<wbr>東北を<wbr>旅して、こけしの<wbr>里をふたつ<wbr>訪ねました。鳴子と<wbr>弥治郎の<wbr>違い、伝統と<wbr>新しい<wbr>工人の<wbr>世代交代について、見たままを<span class="ph">書き留めています。</span></p>
+        <a class="link more" href="#etsuke">こけしの絵付けの会を見る</a>
       </article>
       <article class="ota-card fl a2">
-        <div class="ota-date">令和六年 ・ 七月十二日</div>
-        <h3>古布の手入れ ─ 染め直しという選択</h3>
-        <p>「色あせた古布、染め直してもいいのですか」というご質問をたくさんいただきます。藍染、紅花、栗渋。それぞれの染め直しに向いた素材と、おすすめの染色家さんを紹介します。</p>
-        <a href="#" class="more">つづきを読む →</a>
+        <div class="ota-date">令和六年・七月十二日</div>
+        <h3><span class="ph">古布の手入れ、</span><span class="ph">染め直しという選択</span></h3>
+        <p>「色あせた<wbr>古布、染め<wbr>直してもいいのですか」というご質問をたくさんいただきます。藍染、紅花、栗渋。それぞれの<wbr>染め<wbr>直しに<wbr>向いた<wbr>素材と、おすすめの<wbr>染色家さんを<span class="ph">紹介します。</span></p>
+        <a class="link more" href="#kasuri">木綿絣の端切れを見る</a>
       </article>
     </div>
   </section>
@@ -869,7 +1003,7 @@
         <span class="ko">参</span>
         <h2>催しのお知らせ</h2>
       </div>
-      <span class="en">EVENTS & FAIRS</span>
+      <span class="en">EVENTS &amp; FAIRS</span>
     </div>
     <div class="moyooshi">
       <article class="event fl">
@@ -878,19 +1012,19 @@
           <span class="d">14</span>
           <span class="w">SAT</span>
         </div>
-        <h3>古道具と古本 ・ 蚤の市</h3>
-        <p>京都・東山で年に二度ひらく蚤の市に出店します。当店からは古布と紙もの、こけしを中心に持参予定。お近くの方はぜひ。</p>
-        <p class="where">＠ 京都 ・ 知恩寺手づくり市 / 一〇時 ─ 一六時</p>
+        <h3><span class="ph">古道具と</span><span class="ph">古本・蚤の市</span></h3>
+        <p>京都・<wbr>東山で<wbr>年に<wbr>二度ひらく<wbr>蚤の市に<wbr>出店します。当店からは<wbr>古布と<wbr>紙もの、こけしを<wbr>中心に<wbr>持参予定。<span class="ph">お近くの<wbr>方はぜひ。</span></p>
+        <p class="where"><span>＠京都・<wbr>知恩寺手づくり<wbr>市</span><span>一〇時〜一六時</span></p>
       </article>
-      <article class="event fl a1">
+      <article class="event fl a1" id="etsuke">
         <div class="event-date">
           <span class="m">十月</span>
           <span class="d">05</span>
           <span class="w">SAT</span>
         </div>
-        <h3>こけしの絵付けワークショップ</h3>
-        <p>鳴子こけしの伝統工人 ・ 高橋さんをお招きします。白木のこけしに、伝統の絵柄を描いてみる小さな会。お申込みは六人まで。</p>
-        <p class="where">＠ 当店 二階 / 一三時 ─ 一六時 / 参加費 五,五〇〇円</p>
+        <h3><span class="ph">こけしの絵付け</span><span class="ph">ワークショップ</span></h3>
+        <p>鳴子こけしの<wbr>伝統工人・<wbr>高橋さんをお招きします。白木のこけしに、伝統の<wbr>絵柄を<wbr>描いてみる<wbr>小さな<wbr>会。<span class="ph">お申込みは<wbr>六人まで。</span></p>
+        <p class="where"><span>＠当店二階</span><span>一三時〜一六時</span><span>参加費五千五百円</span></p>
       </article>
       <article class="event fl a2">
         <div class="event-date">
@@ -898,9 +1032,9 @@
           <span class="d">22</span>
           <span class="w">TUE</span>
         </div>
-        <h3>古布で作る小さな巾着の会</h3>
-        <p>店主が解説しながら、明治・大正の端切れで巾着袋を縫います。お裁縫が初めての方も大歓迎です。布は当店から提供。</p>
-        <p class="where">＠ 当店 二階 / 一三時 ─ 一五時半 / 参加費 三,八〇〇円</p>
+        <h3><span class="ph">古布で作る</span><span class="ph">小さな巾着の会</span></h3>
+        <p>店主が<wbr>解説しながら、明治・<wbr>大正の<wbr>端切れで<wbr>巾着袋を<wbr>縫います。お裁縫が<wbr>初めての<wbr>方も<wbr>大歓迎です。<span class="ph">布は<wbr>当店から<wbr>提供。</span></p>
+        <p class="where"><span>＠当店二階</span><span>一三時〜一五時半</span><span>参加費三千八百円</span></p>
       </article>
       <article class="event fl a3">
         <div class="event-date">
@@ -908,9 +1042,9 @@
           <span class="d">09</span>
           <span class="w">SAT</span>
         </div>
-        <h3>古い手紙の書き方 ・ 講座</h3>
-        <p>古い文例集を片手に、現代の暮らしに使える手紙の言い回しを、書道家のお客さまと一緒に学びます。便箋、封筒、切手はご自身で。</p>
-        <p class="where">＠ 当店 二階 / 一四時 ─ 一六時 / 参加費 四,二〇〇円</p>
+        <h3><span class="ph">古い手紙の</span><span class="ph">書き方・講座</span></h3>
+        <p>古い<wbr>文例集を<wbr>片手に、現代の<wbr>暮らしに<wbr>使える<wbr>手紙の<wbr>言い回しを、書道家のお客さまと<wbr>一緒に<wbr>学びます。<span class="ph">便箋、封筒、切手はご自身で。</span></p>
+        <p class="where"><span>＠当店二階</span><span>一四時〜一六時</span><span>参加費四千二百円</span></p>
       </article>
     </div>
   </section>
@@ -918,64 +1052,75 @@
   <section id="techo" class="techo">
     <div class="techo-wrap">
       <span class="label">店主の手帖</span>
-      <h3>古いものを、毎日の道具として。</h3>
-      <p>古道具やアンティークと聞くと、なんだか<span class="pen">特別な日のためのもの</span>みたいに感じる方がいます。でも私は、毎日のお茶碗や、台所の小瓶や、机のスタンプを古いもので揃えてみると、思いがけず暮らしが整うんじゃないかと思っています。</p>
-      <p>たとえば、毎朝コーヒーを入れるときに白磁の一輪挿しが視界に入る。たとえば、書きものをする机に、桐の小箱が置いてある。それだけで気持ちが少し丁寧になる。<span class="pen">「ときめき」というのは大袈裟ではなくて、本当に小さな揺らぎ</span>のことだと思います。</p>
-      <p>派手ではなく、用途も大きくは変わらない。けれど、毎日触れる道具のひとつひとつに、誰かの暮らしの履歴が宿っている。そういうものを、お店にゆっくり並べていきます。お気軽にのぞきにきてください。</p>
-      <p class="sign">三浦 結衣</p>
+      <h2><span class="ph">古いものを、</span><span class="ph">毎日の道具として。</span></h2>
+      <p>古道具や<wbr>アンティークと<wbr>聞くと、なんだか<span class="pen">特別な<wbr>日のためのもの</span>みたいに<wbr>感じる<wbr>方がいます。でも<wbr>私は、毎日のお茶碗や、台所の<wbr>小瓶や、机の<wbr>スタンプを<wbr>古いもので<wbr>揃えてみると、思いがけず<wbr>暮らしが<wbr>整うんじゃないかと<span class="ph">思っています。</span></p>
+      <p>たとえば、毎朝コーヒーを<wbr>入れるときに<wbr>白磁の<wbr>一輪挿しが<wbr>視界に<wbr>入る。たとえば、書きものをする<wbr>机に、桐の<wbr>小箱が<wbr>置いてある。それだけで<wbr>気持ちが<wbr>少し<wbr>丁寧になる。<span class="pen">「ときめき」というのは<wbr>大袈裟ではなくて、本当に<wbr>小さな<wbr>揺らぎ</span>のことだと<span class="ph">思います。</span></p>
+      <p>派手ではなく、用途も<wbr>大きくは<wbr>変わらない。けれど、毎日触れる<wbr>道具のひとつひとつに、誰かの<wbr>暮らしの<wbr>履歴が<wbr>宿っている。そういうものを、お店にゆっくり<wbr>並べていきます。お気軽に<span class="ph">のぞきにきてください。</span></p>
+      <p class="sign">三浦　結衣</p>
     </div>
   </section>
 
   <section class="annai">
     <div class="annai-l">
-      <h3>お店の案内</h3>
+      <h2>お店の案内</h2>
       <dl>
-        <dt>店主</dt><dd>三浦 結衣（みうら ゆい）</dd>
-        <dt>住所</dt><dd>東京都目黒区中目黒 四 ─ 七 ─ 一二 / 一階奥</dd>
-        <dt>電話</dt><dd>○三 ─ 五七二六 ─ ×××○</dd>
-        <dt>営業</dt><dd>水 ・ 木 ・ 金 ・ 土 ・ 日 / 一二時 ─ 一九時</dd>
-        <dt>定休</dt><dd>月 ・ 火（祝日は営業）</dd>
-        <dt>古物</dt><dd>東京都公安委員会 第○○○○○○号</dd>
+        <dt>店主</dt><dd><span><span class="ph">三浦　結衣</span><span class="ph">（みうら　ゆい）</span></span></dd>
+        <dt>住所</dt><dd><span>東京都目黒区中目黒</span><span>四丁目七番一二号　<span class="ph">一階奥</span></span></dd>
+        <dt>電話</dt><dd>〇三（五七二六）×××〇</dd>
+        <dt>営業</dt><dd><span>水・<wbr>木・<wbr>金・<wbr>土・<wbr>日</span><span>一二時〜一九時</span></dd>
+        <dt>定休</dt><dd>月・火（祝日は営業）</dd>
+        <dt>古物</dt><dd><span>東京都公安委員会</span><span>第〇〇〇〇〇〇号</span></dd>
       </dl>
     </div>
     <div class="annai-r">
-      <h3>ご案内</h3>
-      <p>当店は<strong>古道具</strong>と<strong>新しい手しごと</strong>の両方を扱う、小さな店です。月一回、信州・京都・東北のいずれかへ仕入れに参ります（その間は臨時休業）。お電話のお取り置き、地方発送も承ります。お気軽にどうぞ。</p>
+      <h2>ご案内</h2>
+      <p>当店は<strong>古道具</strong>と<strong>新しい<wbr>手しごと</strong>の<wbr>両方を<wbr>扱う、小さな<wbr>店です。月一回、信州・<wbr>京都・<wbr>東北のいずれかへ<wbr>仕入れに<wbr>参ります<wbr>（その間は<wbr>臨時休業）。お電話のお取り<wbr>置き、地方発送も<wbr>承ります。<span class="ph">お気軽にどうぞ。</span></p>
       <div class="sns">
-        <span>Instagram ・ @hibi_zakka</span>
-        <span>Twitter ・ @hibi_zakka</span>
-        <span>note ・ hibizakka.note</span>
+        <span>Instagram・@hibi_zakka</span>
+        <span>Twitter・@hibi_zakka</span>
+        <span>note・hibizakka.note</span>
       </div>
     </div>
   </section>
 
 </main>
 
-<script>
-  // モバイル：ヒーローのポラロイドをタップで広げる
-  (function(){
-    var art = document.querySelector('.hero-art');
-    if (!art) return;
-    art.addEventListener('click', function(){
-      art.classList.toggle('is-spread');
-    });
-  })();
-</script>
-
 <footer>
-  <a class="brand" href="../">
-    <span class="brand-mark">日</span>
+  <a class="brand" href="./">
+    <span class="brand-mark" aria-hidden="true">日</span>
     <span>日々雑貨<small>hibi-zakka</small></span>
   </a>
   <ul>
-    <li><a href="#shop">お店の品</a></li>
-    <li><a href="#otayori">お便り</a></li>
-    <li><a href="#moyooshi">催し</a></li>
-    <li><a href="#techo">手帖</a></li>
-    <li><a href="../">他三店</a></li>
+    <li><a class="link" href="#shop">お店の品</a></li>
+    <li><a class="link" href="#otayori">お便り</a></li>
+    <li><a class="link" href="#moyooshi">催し</a></li>
+    <li><a class="link" href="#techo">手帖</a></li>
   </ul>
-  <div class="copyr">© 令和六年 日々雑貨 ・ hibi-zakka ─ ヴィンテージ雑貨デザイン研究のための架空店舗です</div>
+  <p class="tasha"><span>ほかの<wbr>三店</span><a class="link" href="https://design.vintage-sundries-mingei.riumu.net/">土と<wbr>糸</a><a class="link" href="https://design.vintage-sundries-showa-retro.riumu.net/">喫茶　三日月</a><a class="link" href="https://design.vintage-sundries-kottou.riumu.net/">古美術　一徳</a></p>
+  <p class="copyr"><span>© 令和六年　日々雑貨（hibi-zakka）</span><span>ヴィンテージ雑貨デザイン研究のための<span class="ph">架空店舗です</span></span></p>
 </footer>
+
+<script>
+  // スマホのメニュー：行き先を押したら紙をしまう（外を押す・Esc はブラウザが閉じる）
+  const menu = document.getElementById('site-menu');
+  const closeMenu = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+  menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+  matchMedia('(min-width:700px)').addEventListener('change', closeMenu); // 開いたまま画面を回したとき
+
+  // 写真の札：ボタンか札を押すと、ひろげたまま留まる。マウスは載せているあいだだけ見せる
+  const fuda = document.getElementById('fuda'), fudaBtn = document.querySelector('.fuda-btn');
+  let pinned = false;
+  const spread = on => fuda.classList.toggle('is-open', on);
+  const toggle = () => {
+    spread(pinned = !pinned);
+    fudaBtn.setAttribute('aria-expanded', pinned);
+    fudaBtn.querySelector('span').textContent = pinned ? '写真をかさねる' : '写真をひろげる';
+  };
+  fudaBtn.addEventListener('click', toggle);
+  fuda.addEventListener('click', toggle);
+  fuda.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') spread(true); });
+  fuda.addEventListener('pointerleave', () => spread(pinned));
+</script>
 
 </body>
 </html>
